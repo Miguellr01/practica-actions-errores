@@ -1,6 +1,6 @@
 function evaluarEdad(edad) {
-    // ERROR INTENCIONAL: Se cambió >= por > (dejará fuera a los de 18 exactos)
-    if (edad > 18) {
+    // BUG CORREGIDO: Se reestablece el operador correcto
+    if (edad >= 18) {
         return "ACCESO_CONCEDIDO";
     }
     return "ACCESO_DENEGADO";
