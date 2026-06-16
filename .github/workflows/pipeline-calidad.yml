@@ -1,0 +1,19 @@
+name: Control de Calidad del Proyecto
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  analisis-estatico:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Descargar codigo del repositorio
+      uses: actions/checkout@v4
+
+    - name: Validar integridad de los archivos esenciales
+      run: |
+        if [ ! -f index.html ]; then
+          echo "ERROR CRÍTICO: El archivo index.html no existe."
+          exit 1
+        fi
