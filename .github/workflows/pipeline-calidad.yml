@@ -10,10 +10,21 @@ jobs:
     steps:
     - name: Descargar codigo del repositorio
       uses: actions/checkout@v4
-
     - name: Validar integridad de los archivos esenciales
       run: |
         if [ ! -f index.html ]; then
           echo "ERROR CRÍTICO: El archivo index.html no existe."
           exit 1
         fi
+
+  pruebas-logica:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Descargar codigo del repositorio
+      uses: actions/checkout@v4
+    - name: Configurar Node.js en el servidor
+      uses: actions/setup-node@v4
+      with:
+        node-version: 18
+    - name: Ejecutar pruebas unitarias automatizadas
+      run: node test.js
